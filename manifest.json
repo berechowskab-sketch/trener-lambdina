@@ -1,0 +1,31 @@
+{
+  "name": "Trener Lambdina",
+  "short_name": "Lambdin",
+  "description": "Trener słownictwa i morfologii hebrajszczyzny biblijnej według podręcznika Lambdina",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1EBDD",
+  "theme_color": "#F1EBDD",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
