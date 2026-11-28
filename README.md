@@ -23,6 +23,15 @@ Cała aplikacja to jeden plik: **`index.html`**. Wystarczy go pobrać i otworzy�
 - **Zgłaszanie błędów:** przycisk *⚑ Zgłoś błąd* tworzy gotowe zgłoszenie z miejscem,
   w którym jest użytkownik (poziom, tryb, hasło na ekranie).
 
+## Instalacja na telefonie i komputerze
+
+Adres trenera: https://berechowskab-sketch.github.io/trener-lambdina/
+
+- **Android i komputer (Chrome, Edge):** otwórz adres i kliknij *Zainstaluj na tym urządzeniu* na stronie tytułowej.
+- **iPhone i iPad (Safari):** otwórz adres, dotknij *Udostępnij*, a potem *Do ekranu początkowego*.
+
+Po instalacji trener ma własną ikonę, otwiera się w osobnym oknie i działa bez internetu.
+
 ## Ustawienia zgłoszeń
 
 W `src/shell.html` jest blok `CONFIG`:
@@ -43,6 +52,7 @@ Po zmianie trzeba złożyć plik od nowa (niżej).
 ```
 index.html                       gotowa aplikacja (powstaje z build.py)
 build.py                         składa index.html z części w src/
+manifest.json, sw.js, *.png      ikona, instalacja na telefonie i komputerze, praca offline
 src/shell.html                   powłoka: strona tytułowa, wybór poziomu, zapis postępu, zgłoszenia
 src/fonts.css                    czcionki wbudowane (Frank Ruhl Libre, Spectral, Inter)
 src/poziom1_lekcje_1-24.html     trener podstawowy
