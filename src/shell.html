@@ -181,7 +181,8 @@
       <h1 class="rise d4">Trener Lambdina</h1>
       <p class="tagline rise d4">Słownictwo i morfologia hebrajszczyzny biblijnej w trzech poziomach — fiszki, quizy, zdania i rozbiór gramatyczny form.</p>
       <button class="start rise d5" id="startBtn">Wybierz poziom ↓</button>
-      <div><button class="start rise d5" id="inst" style="display:none;margin-top:12px">Zainstaluj na tym urządzeniu</button></div>
+      <div><button class="start rise d5" id="inst" style="margin-top:12px">Zainstaluj na tym urządzeniu</button>
+        <p id="instHelp" role="status" style="display:none;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--ink);max-width:34em;margin:14px auto 0"></p></div>
     </section>
 
     <div class="picker" id="picker">
@@ -699,10 +700,24 @@
     window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
   }
   (function(){
-    const b = document.getElementById("inst"); let ev = null;
-    window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); ev = e; b.style.display = ""; });
-    b.addEventListener("click", function(){ if(!ev) return; ev.prompt(); ev = null; b.style.display = "none"; });
-    window.addEventListener("appinstalled", function(){ b.style.display = "none"; });
+    // Przycisk jest widoczny zawsze. Gdy przeglądarka pozwala, otwiera okno instalacji; gdy nie, pokazuje instrukcję.
+    const b = document.getElementById("inst"), help = document.getElementById("instHelp"); let ev = null;
+    const installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    if(installed){ b.style.display = "none"; return; }
+    window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); ev = e; });
+    window.addEventListener("appinstalled", function(){ b.style.display = "none"; help.style.display = "none"; });
+    b.addEventListener("click", function(){
+      if(ev){ ev.prompt(); ev = null; return; }
+      const ua = navigator.userAgent;
+      const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      let t;
+      if(location.protocol !== "https:") t = "Instalacja działa tylko ze strony https://berechowskab-sketch.github.io/trener-lambdina/ — otwórz ten adres w przeglądarce.";
+      else if(ios) t = "iPhone i iPad: otwórz tę stronę w Safari, dotknij przycisku „Udostępnij” (kwadrat ze strzałką w górę), a potem wybierz „Do ekranu początkowego”.";
+      else if(/Android/.test(ua)) t = "Otwórz menu przeglądarki (trzy kropki w rogu ekranu) i wybierz „Dodaj do ekranu głównego” albo „Zainstaluj aplikację”. Jeśli trener jest już zainstalowany, jego ikona jest wśród aplikacji w telefonie.";
+      else t = "Kliknij ikonę instalacji po prawej stronie paska adresu albo otwórz menu przeglądarki i wybierz pozycję „Zainstaluj”. Działa to w Chrome i Edge.";
+      help.textContent = t;
+      help.style.display = help.style.display === "none" ? "" : "none";
+    });
   })();
 </script>
 </body>
