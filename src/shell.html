@@ -434,7 +434,7 @@
       contact: "entry.1560208058",   // np. "entry.3456789012"  — pytanie „Twój e-mail"
       context: "entry.2081227274"    // np. "entry.4567890123"  — pytanie „Kontekst (wypełnia się samo)"
     },
-    version: "3.5"
+    version: "3.6"
   };
 
   const B64 = {/*B64*/};
@@ -896,7 +896,25 @@
       help.textContent = t;
       help.style.display = (force || help.style.display === "none") ? "" : "none";
     }
+    // Link otwarty z poczty lub komunikatora trafia do okienka wbudowanego w tamtą aplikację, a tam Android nie pozwala instalować.
+    // Przenosimy więc ucznia do Chrome; znacznik ?zchrome=1 mówi, że już tam jesteśmy (żeby nie krążyć w kółko).
+    const ua0 = navigator.userAgent, android = /Android/.test(ua0), webview = /; wv\)/.test(ua0), otherBrowser = /SamsungBrowser|Firefox|OPR\/|EdgA\//.test(ua0);
+    const came = /[?&]zchrome=1/.test(location.search);
+    if(came){ try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){} }
+    function toChrome(){
+      const path = location.host + location.pathname + "?zchrome=1", a = document.createElement("a");
+      a.href = "intent://" + path + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent("https://" + path) + ";end";
+      a.id = "toChrome"; a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
+    }
+    const MANUAL = "Dotknij trzech kropek w górnym rogu ekranu i wybierz „Otwórz w Chrome” (albo „Otwórz w przeglądarce”). Tam dotknij „Zainstaluj na tym urządzeniu”.";
+    function say(t){ help.textContent = t; help.style.display = ""; }
+    if(came && !inApp()) setTimeout(function(){
+      if(ev) say("Jeszcze jeden krok: dotknij „Zainstaluj na tym urządzeniu”.");
+      else if(!known()) say("Jesteś w przeglądarce. Otwórz jej menu (trzy kropki w rogu ekranu) i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.");
+    }, 2500);
     b.addEventListener("click", function(){
+      if(!ev && android && location.protocol === "https:" && webview){ say("Ta strona jest otwarta wewnątrz innej aplikacji (np. poczty), a stąd nie da się instalować. " + MANUAL); return; }
+      if(!ev && android && location.protocol === "https:" && !otherBrowser && !came){ say("Otwieram trenera w przeglądarce Chrome — tam dotknij jeszcze raz „Zainstaluj na tym urządzeniu”. Jeśli nic się nie otworzyło: " + MANUAL); toChrome(); return; }
       if(!ev){ showHelp(); return; }
       const e = ev; ev = null;
       try{

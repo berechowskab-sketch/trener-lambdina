@@ -36,6 +36,8 @@ Adres trenera: https://berechowskab-sketch.github.io/trener-lambdina/
 - **Android i komputer (Chrome, Edge):** otwórz adres i kliknij *Zainstaluj na tym urządzeniu* na stronie tytułowej.
 - **iPhone i iPad (Safari):** otwórz adres, dotknij *Udostępnij*, a potem *Do ekranu początkowego*.
 
+**Link wysłany mailem lub komunikatorem** otwiera się na Androidzie w okienku tamtej aplikacji, gdzie instalacja nie działa. Przycisk *Zainstaluj na tym urządzeniu* przenosi wtedy do Chrome — tam trzeba dotknąć go jeszcze raz.
+
 Po instalacji trener ma własną ikonę, otwiera się w osobnym oknie i działa bez internetu.
 
 ## Ustawienia zgłoszeń
