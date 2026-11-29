@@ -434,7 +434,7 @@
       contact: "entry.1560208058",   // np. "entry.3456789012"  — pytanie „Twój e-mail"
       context: "entry.2081227274"    // np. "entry.4567890123"  — pytanie „Kontekst (wypełnia się samo)"
     },
-    version: "3.6"
+    version: "3.7"
   };
 
   const B64 = {
@@ -864,14 +864,13 @@
     // Przycisk widać, dopóki trener nie jest zainstalowany. Gdy przeglądarka pozwala, otwiera okno instalacji; gdy nie, pokazuje instrukcję.
     // Po instalacji: w oknie aplikacji nie ma nic, a w zwykłej karcie przeglądarki zamiast przycisku jest krótka informacja.
     const b = document.getElementById("inst"), help = document.getElementById("instHelp"), done = document.getElementById("instDone");
-    const KEY = "lambdin:installed";
+    const KEY = "lambdin:installed:v2";
     let ev = null;
     const known = () => { try{ return localStorage.getItem(KEY) === "1"; }catch(e){ return false; } };
     const remember = v => { try{ if(v) localStorage.setItem(KEY, "1"); else localStorage.removeItem(KEY); }catch(e){} };
-    const MODES = ["standalone", "fullscreen", "minimal-ui", "window-controls-overlay"];
+    const MODES = ["standalone", "fullscreen", "window-controls-overlay"];
     const mq = m => { try{ return window.matchMedia("(display-mode: " + m + ")"); }catch(e){ return null; } };
-    const inApp = () => navigator.standalone === true || MODES.some(m => { const q = mq(m); return !!(q && q.matches); }) ||
-                        (document.referrer || "").indexOf("android-app://") === 0;
+    const inApp = () => navigator.standalone === true || MODES.some(m => { const q = mq(m); return !!(q && q.matches); });
     function paint(){
       if(inApp()){ remember(true); b.style.display = "none"; help.style.display = "none"; done.hidden = true; return; }
       const inst = known() && !ev;
