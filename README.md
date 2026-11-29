@@ -20,8 +20,12 @@ Cała aplikacja to jeden plik: **`index.html`**. Wystarczy go pobrać i otworzy�
   i *Wczytaj postęp z pliku*.
 - **Quiz** to sesje po 10, 20 lub 30 pytań z podsumowaniem: wynik, lista błędów do powtórki,
   procent opanowanego materiału.
-- **Zgłaszanie błędów:** przycisk *⚑ Zgłoś błąd* tworzy gotowe zgłoszenie z miejscem,
-  w którym jest użytkownik (poziom, tryb, hasło na ekranie).
+- **Zgłaszanie błędów:** przycisk *⚑* jest na górnym pasku w każdym poziomie i trybie (także na telefonie),
+  a na stronie tytułowej pod listą poziomów. Tworzy gotowe zgłoszenie z miejscem, w którym jest użytkownik
+  (poziom, tryb, hasło na ekranie). W listach, słowniku i paradygmatach wystarczy najpierw dotknąć wiersza
+  z błędem albo zaznaczyć tekst — trafi do zgłoszenia.
+- **Zgłoszenia zapisane na później:** *＋ Zapisz na później* odkłada uwagę na urządzeniu, żeby nie przerywać
+  nauki. Po nauce *Skopiuj wszystkie* lub *Udostępnij wszystkie* wysyła je razem.
 
 ## Instalacja na telefonie i komputerze
 

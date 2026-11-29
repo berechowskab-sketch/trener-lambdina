@@ -134,6 +134,24 @@
   .btn.primary:hover{filter:brightness(1.07)}
   .btn.ghost{background:none;border-color:transparent;color:var(--muted);margin-left:auto}
   .toast{font-family:var(--sans);font-size:12.5px;color:var(--verdigris);margin-top:10px;min-height:18px}
+  .rt-n{display:inline-block;margin-left:6px;min-width:18px;padding:1px 5px;border-radius:999px;background:var(--gold);color:#F6F2E7;
+    font-size:11px;line-height:16px;text-align:center;vertical-align:1px}
+  .rt-n[hidden]{display:none}
+  /* ---- zgłoszenia zapisane na później ---- */
+  .saved{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .saved[hidden]{display:none}
+  .saved-head{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--verdigris);font-weight:600}
+  .saved-hint{font-family:var(--sans);font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+  .saved-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .saved-list li{display:flex;align-items:flex-start;gap:8px;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--ink);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 6px 8px 12px}
+  .saved-list li span{flex:1;min-width:0;word-break:break-word}
+  .saved-list li small{display:block;color:var(--muted);font-size:11.5px}
+  .saved-list li button{flex:0 0 auto;border:0;background:none;color:var(--muted);font-size:17px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px}
+  .saved-list li button:hover{color:var(--ink)}
+  .saved .actions{margin-top:12px}
+  .inst-done{font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--verdigris);max-width:34em;margin:18px auto 30px}
+  .inst-done[hidden]{display:none}
 
   footer{font-family:var(--sans);font-size:11.5px;color:var(--muted);text-align:center;padding:18px;line-height:1.7;border-top:1px solid var(--line)}
   body[data-view="level"] footer{display:none}
@@ -150,7 +168,17 @@
     body[data-view="level"] .menubtn{padding:6px 12px;font-size:16px;line-height:1;margin-right:auto}
     .menubtn .mb-full{display:none}
     .menubtn .mb-short{display:inline}
-    #reportTop{display:none}
+    #reportTop{min-height:36px;padding:6px 11px;font-size:15px;line-height:1;flex:0 0 auto}
+    #reportTop .rt-full{display:none}
+    /* strona tytułowa na telefonie zostaje bez zmian: zgłoszenie jest tam pod listą poziomów */
+    body[data-view="menu"] #reportTop{display:none}
+    body[data-view="level"] .tabs{flex-wrap:nowrap}
+  }
+  @media (max-width:350px){
+    .appbar{gap:6px;padding:8px}
+    .tabs{gap:4px}
+    .tab{padding:6px 8px;font-size:12px}
+    #reportTop,body[data-view="level"] .menubtn{padding:6px 9px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}.rise{animation:none;opacity:1;transform:none}}
 </style>
@@ -163,7 +191,7 @@
       <span class="n">Trener Lambdina</span>
     </div>
     <button class="menubtn" id="toMenu" aria-label="Strona tytułowa"><span class="mb-full">☰ Strona tytułowa</span><span class="mb-short" aria-hidden="true">‹</span></button>
-    <button class="iconbtn" id="reportTop" title="Zgłoś błąd w materiale">⚑ Zgłoś błąd</button>
+    <button class="iconbtn" id="reportTop" title="Zgłoś błąd lub uwagę" aria-label="Zgłoś błąd lub uwagę">⚑<span class="rt-full"> Zgłoś błąd</span><span class="rt-n" id="repCount" hidden></span></button>
     <div class="tabs">
       <span class="tlabel">Poziom</span>
       <button class="tab" data-go="l1" aria-pressed="false">1–24</button>
@@ -182,7 +210,9 @@
       <p class="tagline rise d4">Słownictwo i morfologia hebrajszczyzny biblijnej w trzech poziomach — fiszki, quizy, zdania i rozbiór gramatyczny form.</p>
       <button class="start rise d5" id="startBtn">Wybierz poziom ↓</button>
       <div><button class="start rise d5" id="inst" style="margin-top:12px">Zainstaluj na tym urządzeniu</button>
-        <p id="instHelp" role="status" style="display:none;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--ink);max-width:34em;margin:14px auto 0"></p></div>
+        <p id="instHelp" role="status" style="display:none;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--ink);max-width:34em;margin:14px auto 0"></p>
+        <p class="inst-done rise d5" id="instDone" hidden>✓ Trener jest już zainstalowany na tym urządzeniu — otwieraj go ikoną „Lambdin” z ekranu telefonu lub z listy aplikacji.
+          <button class="linkbtn" id="instAgain">Zainstaluj ponownie</button></p></div>
     </section>
 
     <div class="picker" id="picker">
@@ -237,7 +267,7 @@
       </div>
       <div class="menu-note" id="menuNote" role="status"></div>
       <div class="menu-tools">
-        <button class="linkbtn" id="reportBtn">⚑ Zgłoś błąd lub uwagę</button>
+        <button class="linkbtn" id="reportBtn">⚑ Zgłoś błąd lub uwagę<span id="repCountMenu"></span></button>
         <button class="linkbtn" id="exportBtn">⭳ Zapisz postęp do pliku</button>
         <button class="linkbtn" id="importBtn">⭱ Wczytaj postęp z pliku</button>
         <button class="linkbtn" id="resetBtn">↺ Wyczyść zapisany postęp</button>
@@ -282,10 +312,23 @@
       <div class="actions">
         <button class="btn primary" id="sendMail">✉ Wyślij e-mailem</button>
         <button class="btn" id="copyRep">⧉ Skopiuj zgłoszenie</button>
+        <button class="btn" id="shareRep" style="display:none">➦ Udostępnij</button>
         <button class="btn" id="openForm" style="display:none">↗ Otwórz formularz</button>
+        <button class="btn" id="saveRep">＋ Zapisz na później</button>
         <button class="btn ghost" id="closeRep">Zamknij</button>
       </div>
-      <div class="toast" id="repToast"></div>
+      <div class="toast" id="repToast" role="status"></div>
+
+      <div class="saved" id="savedBox" hidden>
+        <div class="saved-head" id="savedHead">Zapisane zgłoszenia</div>
+        <p class="saved-hint">Czekają na tym urządzeniu. Po nauce wyślij je wszystkie naraz.</p>
+        <ul class="saved-list" id="savedList"></ul>
+        <div class="actions">
+          <button class="btn" id="copyAll">⧉ Skopiuj wszystkie</button>
+          <button class="btn" id="shareAll" style="display:none">➦ Udostępnij wszystkie</button>
+          <button class="btn ghost" id="clearAll">Usuń wszystkie</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -302,6 +345,12 @@
   .chip{min-height:36px}
   .flt-toggle{display:block}
   .controls.flt-collapsed .row:not(.modes):not(.sub-toggle){display:none!important}
+  /* lista i słownik poziomów II–III: na wąskim ekranie rozbiór schodzi pod hasło zamiast uciekać poza ekran */
+  .lrow{flex-wrap:wrap;row-gap:1px}
+  .lrow .lhe2{min-width:0;flex:0 0 auto}
+  .lrow .ltr2{min-width:0;flex:1 1 0}
+  .lrow .lpl2{flex:1 1 100%}
+  .lrow .lpar{min-width:0;flex:1 1 100%;text-align:left}
 }
 </script>
 <script type="text/plain" id="embedJs">
@@ -332,6 +381,18 @@
     paint();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+/* zgłoszenia: zapamiętaj ostatnio dotknięty wiersz listy, słownika lub paradygmatu */
+(function(){
+  function txt(el,max){ return el ? (el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,max) : ''; }
+  document.addEventListener('click', function(e){
+    try{
+      var t=e.target; if(!t||!t.closest) return;
+      var row=t.closest('tr, .lrow, .miss'); if(!row) return;
+      var grp=row.closest('.lessongroup, .lemgroup, .para');
+      window.__lastTap={el:row, text:txt(row,200), group:txt(grp&&grp.querySelector('h3, .lh'),90)};
+    }catch(x){}
+  }, true);
 })();
 </script>
 <script type="text/plain" id="storageShim">
@@ -373,7 +434,7 @@
       contact: "",   // np. "entry.3456789012"  — pytanie „Twój e-mail"
       context: ""    // np. "entry.4567890123"  — pytanie „Kontekst (wypełnia się samo)"
     },
-    version: "3.3"
+    version: "3.4"
   };
 
   const B64 = {
@@ -550,7 +611,7 @@
   function currentContext(){
     const lvl = IDS.find(id => frames[id] && frames[id].classList.contains("active") && body.dataset.view==="level");
     const meta = LEVELS.find(l => l.id === lvl);
-    let mode = "—", entry = "—", filter = "";
+    let mode = "—", entry = "—", filter = "", picked = "", tapped = "";
     try{
       if(lvl){
         const d = frames[lvl].contentDocument;
@@ -572,11 +633,17 @@
             if(m) entry += "  (" + m[0].toLowerCase() + ")";
           }
         }
+        // listy, słownik, paradygmaty: tekst zaznaczony przez ucznia albo ostatnio dotknięty wiersz
+        const w = frames[lvl].contentWindow;
+        try{ picked = String(w.getSelection ? w.getSelection() : "").replace(/\s+/g," ").trim().slice(0,200); }catch(e){}
+        const lt = w.__lastTap;
+        if(lt && lt.el && lt.el.isConnected && lt.el.offsetParent !== null && lt.text)
+          tapped = lt.text + (lt.group ? "  [" + lt.group + "]" : "");
       }
     }catch(e){}
     return {
       level: meta ? meta.label : "strona tytułowa / wybór poziomu",
-      mode, entry, filter,
+      mode, entry, filter, picked, tapped,
       when: new Date().toLocaleString("pl-PL"),
       ua: navigator.userAgent,
       ver: CONFIG.version
@@ -587,6 +654,7 @@
     const c = currentContext();
     document.getElementById("repCtx").textContent =
       "Miejsce: " + c.level + "\nTryb: " + c.mode + (c.filter ? "\nFiltr: " + c.filter : "") + "\nHasło na ekranie: " + c.entry +
+      (c.tapped ? "\nDotknięty wiersz: " + c.tapped : "") + (c.picked ? "\nZaznaczony tekst: " + c.picked : "") +
       "\nData: " + c.when + "\nWersja: " + c.ver;
     return c;
   }
@@ -606,6 +674,8 @@
       "Tryb: " + c.mode + "\n" +
       (c.filter ? "Filtr: " + c.filter + "\n" : "") +
       "Hasło na ekranie: " + c.entry + "\n" +
+      (c.tapped ? "Dotknięty wiersz: " + c.tapped + "\n" : "") +
+      (c.picked ? "Zaznaczony tekst: " + c.picked + "\n" : "") +
       "Data: " + c.when + "\n" +
       "Wersja: " + c.ver + "\n" +
       "Przeglądarka: " + c.ua + "\n";
@@ -614,7 +684,9 @@
   function openReport(){
     fillContext();
     repToast.textContent = "";
+    renderSaved();
     overlay.classList.add("open");
+    overlay.querySelector(".modal").scrollTop = 0;
     document.getElementById("repText").focus();
   }
   function closeReport(){ overlay.classList.remove("open"); }
@@ -637,8 +709,7 @@
       "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(b);
   });
 
-  document.getElementById("copyRep").addEventListener("click", async () => {
-    const b = buildReport();
+  async function copyText(b){
     let ok = false;
     try{ await navigator.clipboard.writeText(b); ok = true; }catch(e){}
     if(!ok){
@@ -650,8 +721,92 @@
         document.body.removeChild(ta);
       }catch(e){}
     }
+    return ok;
+  }
+  // udostępnianie systemowe (telefon): uczeń sam wybiera, czym wysłać — pocztą, komunikatorem itd.
+  const canShare = typeof navigator.share === "function";
+  async function shareText(title, text){
+    try{ await navigator.share({title, text}); return true; }
+    catch(e){ return e && e.name === "AbortError" ? null : false; }
+  }
+
+  document.getElementById("copyRep").addEventListener("click", async () => {
+    const ok = await copyText(buildReport());
     repToast.textContent = ok ? "Skopiowano — wklej w e-mailu lub wiadomości." : "Nie udało się skopiować; zaznacz tekst ramki powyżej i skopiuj ręcznie.";
   });
+
+  /* --- zgłoszenia zapisane na później: zbierane podczas nauki, wysyłane razem --- */
+  const REP_KEY = "lambdin:reports:v1";
+  function loadSaved(){
+    try{ const v = JSON.parse((LS && LS.getItem(REP_KEY)) || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x.full === "string") : []; }
+    catch(e){ return []; }
+  }
+  let memSaved = null;                                   // gdy przeglądarka nie daje pamięci: trzymamy do zamknięcia karty
+  function getSaved(){ return memSaved || loadSaved(); }
+  function putSaved(list){
+    try{ if(!LS) throw 0; LS.setItem(REP_KEY, JSON.stringify(list)); memSaved = null; }catch(e){ memSaved = list; }
+    renderSaved();
+  }
+  function allSavedText(){
+    const list = getSaved();
+    return list.map((x,i) => "[" + (i+1) + " z " + list.length + "]\n" + x.full).join("\n");
+  }
+  function renderSaved(){
+    const list = getSaved(), n = list.length;
+    const badge = document.getElementById("repCount");
+    badge.hidden = !n; badge.textContent = n || "";
+    document.getElementById("repCountMenu").textContent = n ? " (zapisane: " + n + ")" : "";
+    document.getElementById("reportTop").title = "Zgłoś błąd lub uwagę" + (n ? " · zapisane: " + n : "");
+    document.getElementById("savedBox").hidden = !n;
+    document.getElementById("savedHead").textContent = "Zapisane zgłoszenia · " + n;
+    const ul = document.getElementById("savedList");
+    ul.textContent = "";
+    list.forEach((x,i) => {
+      const li = document.createElement("li"), sp = document.createElement("span"), sm = document.createElement("small"), del = document.createElement("button");
+      sp.textContent = x.text || x.what || "(bez opisu)";
+      sm.textContent = [x.what, x.where].filter(Boolean).join(" · ");
+      sp.appendChild(sm);
+      del.type = "button"; del.textContent = "×"; del.setAttribute("aria-label", "Usuń to zgłoszenie");
+      del.addEventListener("click", () => { const l = getSaved(); l.splice(i,1); putSaved(l); });
+      li.append(sp, del); ul.appendChild(li);
+    });
+  }
+  document.getElementById("saveRep").addEventListener("click", () => {
+    const text = document.getElementById("repText").value.trim();
+    const c = currentContext();
+    if(!text && c.entry === "—" && !c.tapped && !c.picked){
+      repToast.textContent = "Wpisz krótko, czego dotyczy uwaga — wtedy ją zapiszę.";
+      document.getElementById("repText").focus();
+      return;
+    }
+    const where = [c.level, c.mode !== "—" ? c.mode : "", c.entry !== "—" ? c.entry : (c.picked || c.tapped)].filter(Boolean).join(" · ");
+    const list = getSaved();
+    list.push({what: document.getElementById("repWhat").value, text, where, full: buildReport()});
+    document.getElementById("repText").value = "";
+    putSaved(list);
+    repToast.textContent = "Zapisano (" + list.length + "). Ucz się dalej — wyślesz wszystko naraz później.";
+  });
+  document.getElementById("copyAll").addEventListener("click", async () => {
+    const ok = await copyText(allSavedText());
+    repToast.textContent = ok ? "Skopiowano wszystkie zgłoszenia — wklej w e-mailu lub wiadomości." : "Nie udało się skopiować.";
+  });
+  document.getElementById("clearAll").addEventListener("click", () => {
+    if(!confirm("Usunąć wszystkie zapisane zgłoszenia? Zrób to dopiero po ich wysłaniu.")) return;
+    putSaved([]);
+    repToast.textContent = "Usunięto zapisane zgłoszenia.";
+  });
+  if(canShare){
+    const sb = document.getElementById("shareRep"), sa = document.getElementById("shareAll");
+    sb.style.display = ""; sa.style.display = "";
+    sb.addEventListener("click", async () => {
+      const r = await shareText("Trener Lambdina — " + document.getElementById("repWhat").value, buildReport());
+      if(r !== null) repToast.textContent = r ? "Przekazano do wysłania." : "Nie udało się udostępnić — użyj „Skopiuj zgłoszenie”.";
+    });
+    sa.addEventListener("click", async () => {
+      const r = await shareText("Trener Lambdina — zgłoszenia (" + getSaved().length + ")", allSavedText());
+      if(r !== null) repToast.textContent = r ? "Przekazano do wysłania. Po wysłaniu możesz usunąć zapisane zgłoszenia." : "Nie udało się udostępnić — użyj „Skopiuj wszystkie”.";
+    });
+  }
 
   function buildFormUrl(){
     let base = CONFIG.reportFormUrl || "";
@@ -661,6 +816,7 @@
     const c = currentContext();
     const f = CONFIG.formFields || {};
     const ctxText = "Miejsce: " + c.level + " | Tryb: " + c.mode + (c.filter ? " | Filtr: " + c.filter : "") + " | Hasło: " + c.entry +
+                    (c.tapped ? " | Wiersz: " + c.tapped : "") + (c.picked ? " | Zaznaczenie: " + c.picked : "") +
                     " | Data: " + c.when + " | Wersja: " + c.ver;
     const parts = ["usp=pp_url"];
     const add = (id, val) => { if(id && val) parts.push(encodeURIComponent(id) + "=" + encodeURIComponent(val)); };
@@ -692,6 +848,7 @@
       document.getElementById("sendMail").style.display = "none";
       document.getElementById("copyRep").classList.add("primary");
     }
+    renderSaved();
     measureBar();
     renderProgress();
     const id = location.hash.replace("#","");
@@ -704,24 +861,54 @@
     window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
   }
   (function(){
-    // Przycisk jest widoczny zawsze. Gdy przeglądarka pozwala, otwiera okno instalacji; gdy nie, pokazuje instrukcję.
-    const b = document.getElementById("inst"), help = document.getElementById("instHelp"); let ev = null;
-    const installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-    if(installed){ b.style.display = "none"; return; }
-    window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); ev = e; });
-    window.addEventListener("appinstalled", function(){ b.style.display = "none"; help.style.display = "none"; });
-    b.addEventListener("click", function(){
-      if(ev){ ev.prompt(); ev = null; return; }
+    // Przycisk widać, dopóki trener nie jest zainstalowany. Gdy przeglądarka pozwala, otwiera okno instalacji; gdy nie, pokazuje instrukcję.
+    // Po instalacji: w oknie aplikacji nie ma nic, a w zwykłej karcie przeglądarki zamiast przycisku jest krótka informacja.
+    const b = document.getElementById("inst"), help = document.getElementById("instHelp"), done = document.getElementById("instDone");
+    const KEY = "lambdin:installed";
+    let ev = null;
+    const known = () => { try{ return localStorage.getItem(KEY) === "1"; }catch(e){ return false; } };
+    const remember = v => { try{ if(v) localStorage.setItem(KEY, "1"); else localStorage.removeItem(KEY); }catch(e){} };
+    const MODES = ["standalone", "fullscreen", "minimal-ui", "window-controls-overlay"];
+    const mq = m => { try{ return window.matchMedia("(display-mode: " + m + ")"); }catch(e){ return null; } };
+    const inApp = () => navigator.standalone === true || MODES.some(m => { const q = mq(m); return !!(q && q.matches); }) ||
+                        (document.referrer || "").indexOf("android-app://") === 0;
+    function paint(){
+      if(inApp()){ remember(true); b.style.display = "none"; help.style.display = "none"; done.hidden = true; return; }
+      const inst = known() && !ev;
+      b.style.display = inst ? "none" : "";
+      if(inst) help.style.display = "none";
+      done.hidden = !inst;
+    }
+    // przeglądarka proponuje instalację tylko wtedy, gdy trenera nie ma na urządzeniu — więc dawna informacja jest nieaktualna
+    window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); ev = e; remember(false); paint(); });
+    window.addEventListener("appinstalled", function(){ ev = null; remember(true); paint(); });
+    MODES.forEach(m => { const q = mq(m); if(q && q.addEventListener) q.addEventListener("change", paint); });
+    window.addEventListener("pageshow", paint);
+    // Chrome na Androidzie potrafi powiedzieć wprost, że trener jest zainstalowany (także gdy instalowano go przed tą wersją)
+    if(navigator.getInstalledRelatedApps){
+      try{ navigator.getInstalledRelatedApps().then(function(apps){ if(apps && apps.length && !ev){ remember(true); paint(); } }).catch(function(){}); }catch(e){}
+    }
+    document.getElementById("instAgain").addEventListener("click", function(){ remember(false); paint(); showHelp(true); });
+    function showHelp(force){
       const ua = navigator.userAgent;
       const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
       let t;
       if(location.protocol !== "https:") t = "Instalacja działa tylko ze strony https://berechowskab-sketch.github.io/trener-lambdina/ — otwórz ten adres w przeglądarce.";
       else if(ios) t = "iPhone i iPad: otwórz tę stronę w Safari, dotknij przycisku „Udostępnij” (kwadrat ze strzałką w górę), a potem wybierz „Do ekranu początkowego”.";
-      else if(/Android/.test(ua)) t = "Otwórz menu przeglądarki (trzy kropki w rogu ekranu) i wybierz „Dodaj do ekranu głównego” albo „Zainstaluj aplikację”. Jeśli trener jest już zainstalowany, jego ikona jest wśród aplikacji w telefonie.";
+      else if(/Android/.test(ua)) t = "Otwórz menu przeglądarki (trzy kropki lub trzy kreski w rogu ekranu) i wybierz „Dodaj do ekranu głównego”, „Dodaj stronę do” albo „Zainstaluj aplikację”. Jeśli trener jest już zainstalowany, jego ikona „Lambdin” jest wśród aplikacji w telefonie.";
       else t = "Kliknij ikonę instalacji po prawej stronie paska adresu albo otwórz menu przeglądarki i wybierz pozycję „Zainstaluj”. Działa to w Chrome i Edge.";
       help.textContent = t;
-      help.style.display = help.style.display === "none" ? "" : "none";
+      help.style.display = (force || help.style.display === "none") ? "" : "none";
+    }
+    b.addEventListener("click", function(){
+      if(!ev){ showHelp(); return; }
+      const e = ev; ev = null;
+      try{
+        e.prompt();
+        if(e.userChoice && e.userChoice.then) e.userChoice.then(function(c){ if(c && c.outcome === "accepted"){ remember(true); paint(); } }).catch(function(){});
+      }catch(x){ showHelp(true); }
     });
+    paint();
   })();
 </script>
 </body>
