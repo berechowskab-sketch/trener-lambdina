@@ -313,7 +313,7 @@
         <button class="btn primary" id="sendMail">✉ Wyślij e-mailem</button>
         <button class="btn" id="copyRep">⧉ Skopiuj zgłoszenie</button>
         <button class="btn" id="shareRep" style="display:none">➦ Udostępnij</button>
-        <button class="btn" id="openForm" style="display:none">↗ Otwórz formularz</button>
+        <button class="btn" id="openForm" style="display:none">↗ Wyślij formularzem</button>
         <button class="btn" id="saveRep">＋ Zapisz na później</button>
         <button class="btn ghost" id="closeRep">Zamknij</button>
       </div>
@@ -427,14 +427,14 @@
      ======================================================================== */
   const CONFIG = {
     reportEmail: "",
-    reportFormUrl: "",
+    reportFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScwpBcuDbcXEBFdg5X5aayradRumVCGVPXElzOPfBc41oT24A/viewform",
     formFields: {
-      what:    "",   // np. "entry.1234567890"  — pytanie „Czego dotyczy"
-      desc:    "",   // np. "entry.2345678901"  — pytanie „Opis"
-      contact: "",   // np. "entry.3456789012"  — pytanie „Twój e-mail"
-      context: ""    // np. "entry.4567890123"  — pytanie „Kontekst (wypełnia się samo)"
+      what:    "entry.1657424006",   // np. "entry.1234567890"  — pytanie „Czego dotyczy"
+      desc:    "entry.869058177",   // np. "entry.2345678901"  — pytanie „Opis"
+      contact: "entry.1560208058",   // np. "entry.3456789012"  — pytanie „Twój e-mail"
+      context: "entry.2081227274"    // np. "entry.4567890123"  — pytanie „Kontekst (wypełnia się samo)"
     },
-    version: "3.4"
+    version: "3.5"
   };
 
   const B64 = {
@@ -835,7 +835,7 @@
       window.open(url, "_blank", "noopener");
       const mapped = Object.values(CONFIG.formFields || {}).some(Boolean);
       repToast.textContent = mapped
-        ? "Otwarto formularz z wypełnionym kontekstem."
+        ? "Otwarto wypełniony formularz — kliknij w nim „Prześlij”, żeby zgłoszenie dotarło."
         : "Otwarto formularz. Wskazówka: skopiuj zgłoszenie i wklej je w formularzu.";
     });
   }
@@ -846,7 +846,7 @@
     // bez ustawionego adresu przycisk e-mail nie ma dokąd wysłać — pokazujemy samo kopiowanie
     if(!CONFIG.reportEmail){
       document.getElementById("sendMail").style.display = "none";
-      document.getElementById("copyRep").classList.add("primary");
+      document.getElementById(CONFIG.reportFormUrl ? "openForm" : "copyRep").classList.add("primary");
     }
     renderSaved();
     measureBar();

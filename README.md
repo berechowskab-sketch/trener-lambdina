@@ -24,6 +24,8 @@ Cała aplikacja to jeden plik: **`index.html`**. Wystarczy go pobrać i otworzy�
   a na stronie tytułowej pod listą poziomów. Tworzy gotowe zgłoszenie z miejscem, w którym jest użytkownik
   (poziom, tryb, hasło na ekranie). W listach, słowniku i paradygmatach wystarczy najpierw dotknąć wiersza
   z błędem albo zaznaczyć tekst — trafi do zgłoszenia.
+- **Wysyłanie:** *↗ Wyślij formularzem* otwiera formularz Google wypełniony opisem i miejscem błędu —
+  wystarczy kliknąć w nim *Prześlij*. Odpowiedzi trafiają do autorki.
 - **Zgłoszenia zapisane na później:** *＋ Zapisz na później* odkłada uwagę na urządzeniu, żeby nie przerywać
   nauki. Po nauce *Skopiuj wszystkie* lub *Udostępnij wszystkie* wysyła je razem.
 
